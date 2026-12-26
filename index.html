@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#203E32">
-<title>出店レーダー掲示板｜無料／有料プロトタイプ</title>
+<title>出店レーダー掲示板</title>
 <style>
 :root{--green:#203e32;--lime:#d8ed9a;--cream:#f6f5ef;--amber:#e09a2b;--amber-soft:#fbf0da;--ink:#25382e;--muted:#627267;--line:#e2e5d8;--soft:#eef2e2;--radius:16px;--shadow:0 2px 10px rgba(32,62,50,.07);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.7}
@@ -83,7 +83,7 @@ dialog::backdrop{background:#122c22a6}
 </style>
 </head>
 <body>
-<div class="demo-bar">公開準備中（本番確認用）｜デモ用パスコード：<strong>DEMO2027</strong>　※実パスコードではありません</div>
+<div class="demo-bar">公開準備中（本番確認用）｜有料詳細は暗号化配信されています。ログインにはアカウントIDとパスコードが必要です。</div>
 <header class="header">
   <div class="wrap head-inner">
     <span class="brand">出店レーダー</span>
@@ -184,38 +184,41 @@ dialog::backdrop{background:#122c22a6}
 <dialog id="login-dialog" aria-labelledby="login-title">
   <div class="dialog-inner">
     <h2 id="login-title">有料会員ログイン</h2>
-    <p class="small">公開準備中のため、デモ用パスコード <strong>DEMO2027</strong> で有料表示に切り替わります。本番では店舗別パスコード＋暗号化配信、または本格認証に置き換えます。</p>
+    <p class="small">有料プラン申込後に運営から個別にお渡しした、アカウントIDとパスコードを入力してください。有料詳細は暗号化されており、正しいパスコードでのみこの端末上で復号されます。パスコードの共有は禁止です。</p>
     <form id="login-form">
-      <div class="field"><label for="passcode">パスコード</label>
-      <input id="passcode" type="password" autocomplete="off" placeholder="DEMO2027"></div>
+      <div class="field"><label for="account-id">アカウントID</label>
+      <input id="account-id" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="例：SR-0001"></div>
+      <div class="field" style="margin-top:10px"><label for="passcode">パスコード</label>
+      <input id="passcode" type="password" autocomplete="current-password" placeholder="パスコードを入力"></div>
       <p class="error" id="login-error" role="alert"></p>
       <div class="dialog-actions">
-        <button class="btn btn-dark" type="submit">ログインして詳細を見る</button>
+        <button class="btn btn-dark" type="submit" id="login-submit">ログインして詳細を見る</button>
         <button class="btn btn-light" type="button" id="login-cancel">キャンセル</button>
       </div>
     </form>
   </div>
 </dialog>
 
+<script id="paid-bundle" type="application/json">{"version":1,"iterations":600000,"lookup_salt":"8ef0602c019b38497bfbe95d62d228fa","records":{"66f74a0fdff3ad68ea6bc1804ab1038508321715032ceaa5a3d4a05c3482e36c":{"salt":"HrhBt8+Ti58J3a3cugTctg==","iv":"axZVh8yR5uPAP04y","ciphertext":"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"}}}</script>
 <script>
 'use strict';
-/* プロトタイプ用データ。本番では無料用／有料用を分けて生成し、有料詳細は暗号化配信する（平文で公開しない）。 */
+/* 無料表示は概要のみ。有料詳細はアカウント別パスコードで暗号化（PBKDF2+AES-256-GCM）され、
+   正しいパスコード入力時にこの端末上でのみ復号される。平文は公開物に含まれない。 */
 const CASES=[
- {name:'飯能ものづくりフェア',area:'埼玉・飯能',date:'2027年5月14日〜16日',deadline:'2026年12月31日',status:'残枠確認済み',statusClass:'',fee:'20,000円',venue:'要確認（運営確認中）',selection:'あり（申込16台・募集約10台）',vehicle:'軽車両希望',permit:'埼玉県全域の営業許可可',confirmedAt:'2026年12月21日 主催者回答',apply:'申込リンクは運営確認後に会員へ提示'},
- {name:'Wan Bonheur',area:'神奈川・横浜',date:'2027年3月27日',deadline:'2027年1月5日',status:'残枠確認中',statusClass:'pending',fee:'19,800円',venue:'横浜臨港パーク',selection:'要確認',vehicle:'要確認',permit:'神奈川許可で横浜市内可否を確認中',confirmedAt:'未確認（主催者返信待ち）',apply:'残枠確認が取れるまで出さない'},
- {name:'sakuraヘルシーテラス佐倉',area:'千葉・佐倉',date:'2027年3月13日',deadline:'2027年1月13日',status:'残枠確認中',statusClass:'pending',fee:'5,000円',venue:'要確認',selection:'要確認',vehicle:'要確認',permit:'要確認',confirmedAt:'未確認（主催者返信待ち）',apply:'残枠確認が取れるまで出さない'},
- {name:'いちかわごちそうマルシェ',area:'千葉・市川',date:'2027年1月23日',deadline:'2027年1月9日',status:'残枠確認中',statusClass:'pending',fee:'要確認',venue:'要確認',selection:'要確認',vehicle:'要確認',permit:'要確認',confirmedAt:'未確認',apply:'残枠確認が取れるまで出さない'}
+ {name:'飯能ものづくりフェア',area:'埼玉・飯能',date:'2027年5月14日〜16日',deadline:'2026年12月31日'},
+ {name:'Wan Bonheur',area:'神奈川・横浜',date:'2027年3月27日',deadline:'2027年1月5日'},
+ {name:'sakuraヘルシーテラス佐倉',area:'千葉・佐倉',date:'2027年3月13日',deadline:'2027年1月13日'},
+ {name:'いちかわごちそうマルシェ',area:'千葉・市川',date:'2027年1月23日',deadline:'2027年1月9日'}
 ];
-const EARLY={name:'（サンプル）先行案内中の空き枠',area:'千葉',date:'2027年2月14日',deadline:'2027年1月20日',status:'有料会員へ先行案内中',fee:'8,000円（サンプル）',venue:'サンプル会場',selection:'なし（サンプル）',vehicle:'高さ2.6mまで（サンプル）',permit:'千葉県許可（サンプル）',confirmedAt:'サンプル',apply:'サンプルのため申込リンクなし'};
 const DAYS=[
- {date:'2027年1月23日（土）',area:'東京都内',genre:'軽食',shop:'キッチンカーA（サンプル）',contact:'Instagram DM（サンプル・公開同意済み想定）'},
- {date:'2027年1月30日（土）',area:'神奈川県内',genre:'コーヒー',shop:'キッチンカーB（サンプル）',contact:'メール（サンプル・公開同意済み想定）'}
+ {date:'2027年1月23日（土）',area:'東京都内',genre:'軽食'},
+ {date:'2027年1月30日（土）',area:'神奈川県内',genre:'コーヒー'}
 ];
-let paid=sessionStorage.getItem('boardDemoPaid')==='1';
+let paid=false, paidDetails=null;
 const $=s=>document.querySelector(s);
-function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function detailRows(c){
- if(!paid)return '<div class="detail-rows"><div><dt>残枠・出店料・条件</dt><dd class="locked">🔒 有料会員のみ</dd></div><div><dt>申込リンク</dt><dd class="locked">🔒 有料会員のみ</dd></div></div>'
+ if(!paid||!c)return '<div class="detail-rows"><div><dt>残枠・出店料・条件</dt><dd class="locked">🔒 有料会員のみ</dd></div><div><dt>申込リンク</dt><dd class="locked">🔒 有料会員のみ</dd></div></div>'
   +'<div class="cta-box">有料会員には、残枠確認結果と申込リンクを無料公開より48時間早くお届けします。</div>'
   +'<button class="btn btn-dark" type="button" data-login>ログイン</button>';
  return '<dl class="detail-rows">'
@@ -230,12 +233,17 @@ function detailRows(c){
   +'<p class="small">申込・契約は店舗と主催者の間で直接行ってください。出店保証はありません。</p>';
 }
 function renderSlots(){
- const cards=CASES.map(c=>'<article class="card"><span class="badge '+c.statusClass+'">'+esc(paid?c.status:'概要公開中')+'</span>'
+ const cards=CASES.map(c=>{
+  const d=paid&&paidDetails?paidDetails.cases[c.name]:null;
+  const badge=paid&&d?d.status:'概要公開中';
+  const cls=d&&d.status.includes('確認中')?'pending':'';
+  return '<article class="card"><span class="badge '+cls+'">'+esc(badge)+'</span>'
   +'<h3>'+esc(c.name)+'</h3><p class="meta">'+esc(c.area)+'｜'+esc(c.date)+'<br>申込締切：'+esc(c.deadline)+'</p>'
-  +detailRows(c)+'</article>');
- if(paid){
-  cards.unshift('<article class="card"><span class="badge early">有料先行（48時間）</span><h3>'+esc(EARLY.name)+'</h3>'
-   +'<p class="meta">'+esc(EARLY.area)+'｜'+esc(EARLY.date)+'<br>申込締切：'+esc(EARLY.deadline)+'</p>'+detailRows(EARLY)+'</article>');
+  +detailRows(d)+'</article>';});
+ if(paid&&paidDetails&&paidDetails.early){
+  const e=paidDetails.early;
+  cards.unshift('<article class="card"><span class="badge early">有料先行（48時間）</span><h3>'+esc(e.name)+'</h3>'
+   +'<p class="meta">'+esc(e.area)+'｜'+esc(e.date)+'<br>申込締切：'+esc(e.deadline)+'</p>'+detailRows(e)+'</article>');
  }else{
   cards.unshift('<article class="card"><span class="badge early">有料会員へ先行案内中 1件</span>'
    +'<h3>新しい空き枠があります</h3><p class="meta">有料会員への優先通知から48時間後に、概要を無料公開します。</p>'
@@ -246,13 +254,15 @@ function renderSlots(){
  $('#slots-lead').textContent=paid?'有料会員表示：残枠確認結果・条件・申込リンク欄まで表示しています。':'無料表示では概要のみ。詳細は有料会員ログイン後に表示されます。';
 }
 function renderDays(){
- $('#days-grid').innerHTML=DAYS.map(d=>'<article class="card"><span class="badge">サンプル</span>'
-  +'<h3>'+esc(paid?d.shop:d.area+'の'+d.genre+'店')+'</h3>'
+ $('#days-grid').innerHTML=DAYS.map((d,i)=>{
+  const s=paid&&paidDetails?paidDetails.days[i]:null;
+  return '<article class="card"><span class="badge">サンプル</span>'
+  +'<h3>'+esc(s?s.shop:d.area+'の'+d.genre+'店')+'</h3>'
   +'<p class="meta">空き日：'+esc(d.date)+'<br>希望エリア：'+esc(d.area)+'｜商材：'+esc(d.genre)+'</p>'
-  +(paid?'<dl class="detail-rows"><div><dt>店名</dt><dd>'+esc(d.shop)+'</dd></div><div><dt>連絡先</dt><dd>'+esc(d.contact)+'</dd></div></dl>'
+  +(s?'<dl class="detail-rows"><div><dt>店名</dt><dd>'+esc(s.shop)+'</dd></div><div><dt>連絡先</dt><dd>'+esc(s.contact)+'</dd></div></dl>'
         :'<div class="detail-rows"><div><dt>店名・連絡先</dt><dd class="locked">🔒 有料会員のみ</dd></div></div>'
          +'<button class="btn btn-dark" type="button" data-login>ログイン</button>')
-  +'</article>').join('');
+  +'</article>';}).join('');
 }
 const CAL_EVENTS=[
  {date:'2026-12-31',label:'飯能ものづくりフェア 申込締切',kind:'dl'},
@@ -288,17 +298,39 @@ function render(){
  renderSlots();renderDays();renderCal();
  document.querySelectorAll('[data-login]').forEach(b=>b.addEventListener('click',openLogin));
 }
-function openLogin(){$('#login-error').textContent='';$('#passcode').value='';$('#login-dialog').showModal();$('#passcode').focus();}
+function openLogin(){$('#login-error').textContent='';$('#passcode').value='';$('#login-dialog').showModal();$('#account-id').focus();}
+const bundle=JSON.parse(document.getElementById('paid-bundle').textContent);
+const enc=new TextEncoder();
+const b64=v=>Uint8Array.from(atob(v),c=>c.charCodeAt(0));
+const hex=buf=>Array.from(new Uint8Array(buf),x=>x.toString(16).padStart(2,'0')).join('');
+async function tryLogin(accountId,passcode){
+ if(!window.isSecureContext||!crypto.subtle)throw new Error('HTTPSで開いてください。');
+ const lookup=hex(await crypto.subtle.digest('SHA-256',enc.encode(bundle.lookup_salt+':'+accountId)));
+ const record=Object.hasOwn(bundle.records,lookup)?bundle.records[lookup]:null;
+ const km=await crypto.subtle.importKey('raw',enc.encode(passcode),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:record?b64(record.salt):new Uint8Array(16),iterations:bundle.iterations,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ if(!record)throw new Error('invalid');
+ const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(record.iv),additionalData:enc.encode('shutten-radar-board:v1:'+lookup),tagLength:128},key,b64(record.ciphertext));
+ const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
+ if(data.account_id!==accountId)throw new Error('invalid');
+ return data.details;
+}
 $('#login-btn').addEventListener('click',openLogin);
 $('#login-cancel').addEventListener('click',()=>$('#login-dialog').close());
-$('#logout-btn').addEventListener('click',()=>{paid=false;sessionStorage.removeItem('boardDemoPaid');render();});
-$('#login-form').addEventListener('submit',e=>{
+$('#logout-btn').addEventListener('click',()=>{paid=false;paidDetails=null;render();});
+$('#login-form').addEventListener('submit',async e=>{
  e.preventDefault();
- if($('#passcode').value.trim()==='DEMO2027'){paid=true;sessionStorage.setItem('boardDemoPaid','1');$('#login-dialog').close();render();}
- else{$('#login-error').textContent='パスコードが違います。デモ用は DEMO2027 です。';}
+ const btn=$('#login-submit');btn.disabled=true;btn.textContent='確認中…';
+ try{
+  paidDetails=await tryLogin($('#account-id').value.trim(),$('#passcode').value);
+  paid=true;$('#passcode').value='';$('#login-dialog').close();render();
+ }catch(_){
+  $('#login-error').textContent='アカウントIDまたはパスコードが正しくありません。';
+ }finally{btn.disabled=false;btn.textContent='ログインして詳細を見る';}
 });
 $('#prev-month').addEventListener('click',()=>{calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth()-1,1);renderCal();});
 $('#next-month').addEventListener('click',()=>{calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth()+1,1);renderCal();});
+window.addEventListener('pagehide',()=>{paid=false;paidDetails=null;});
 render();
 </script>
 </body>
